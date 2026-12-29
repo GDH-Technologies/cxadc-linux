@@ -1,4 +1,4 @@
-name: Deploy cxadc-linux to cs0, cs1, and wm
+name: Deploy cxadc-linux to cs0 and wm
 
 on:
   # Deploy is gated on "Build and Test" succeeding for the same commit. These
@@ -57,7 +57,7 @@ jobs:
     # filter above matches the fork's head branch name, so a fork PR opened
     # from its own `master` passes it. This job never runs fork code (it pulls
     # origin/master into a fixed checkout), but a fork must not be able to
-    # start a deploy on all three rigs, so require the triggering run to come
+    # start a deploy on the rigs, so require the triggering run to come
     # from this repository.
     if: >-
       (github.event_name == 'workflow_dispatch' ||
@@ -67,7 +67,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        host: [cs0, cs1, wm]
+        host: [cs0, wm]
     runs-on:
       - self-hosted
       - Linux
@@ -187,7 +187,7 @@ jobs:
           # deploy_dkms_install.sh as root through a NOPASSWD sudoers rule, but
           # the script lives in rdodge's own checkout, so any process running as
           # rdodge -- any job on these runners included -- could edit it and get
-          # root with no password. The rule is gone from cs0, cs1 and wm. The
+          # root with no password. The rule is gone from every host. The
           # root half now runs from wm with a YubiKey touch per host:
           #   src/scripts/deploy-root.sh --apply --hosts <host>
           # which installs, verifies, and writes the deployed-sha stamp above.

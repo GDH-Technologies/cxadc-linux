@@ -8,7 +8,7 @@
 # touch (security audit, 2026-11-18). The rule is gone; CI (deploy.yml) now only pulls and
 # builds, and this script does the root part with a person at the key:
 #
-#   remote hosts (cs0, cs1): `ssh <host>-root` -- root login with an ed25519-sk key, the touch
+#   remote hosts (cs0): `ssh <host>-root` -- root login with an ed25519-sk key, the touch
 #                            happens on wm's YubiKey (workflow-master/sudo-handshake/remote-root)
 #   wm itself:               plain `sudo` (the touch is the authentication)
 #
@@ -16,8 +16,8 @@
 # rdodge, write the deployed-revision stamp that deploy.yml compares against.
 #
 #   src/scripts/deploy-root.sh                       dry run: what would happen, per host
-#   src/scripts/deploy-root.sh --apply               cs0 cs1 wm
-#   src/scripts/deploy-root.sh --apply --hosts cs1   just cs1 (comma list)
+#   src/scripts/deploy-root.sh --apply               cs0 wm
+#   src/scripts/deploy-root.sh --apply --hosts cs0   just cs0 (comma list)
 #   options: --force (redeploy an already-deployed revision), --reload (reload the module;
 #            refuses while a capture holds it), --kernel <release>, --current-kernel-only,
 #            --no-prune
@@ -25,7 +25,7 @@ set -euo pipefail
 
 REPO_DIR=/home/rdodge/Repos/cxadc-linux
 BRANCH=master
-HOSTS=(cs0 cs1 wm)
+HOSTS=(cs0 wm)
 STAMP='$HOME/.local/state/cxadc-deploy/deployed-sha'   # expanded on each host
 
 apply=0 force=0 reload=0 kernel="" all_kernels=true prune=true
@@ -109,7 +109,7 @@ on() {  # on <host> <script>: run as rdodge on the host (local on wm)
 
 rc=0
 for h in "${HOSTS[@]}"; do
-  case $h in cs0|cs1|wm) ;; *) echo "unknown host $h (expected cs0, cs1, wm)" >&2; rc=1; continue ;; esac
+  case $h in cs0|wm) ;; *) echo "unknown host $h (expected cs0, wm)" >&2; rc=1; continue ;; esac
   echo "== $h"
   if [ "$apply" = 0 ]; then
     echo "   would: build as rdodge (pull --ff-only $BRANCH, make), install as root"
