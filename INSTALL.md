@@ -195,8 +195,8 @@ YubiKey touch per host:
 
 ```bash
 src/scripts/deploy-root.sh                          # dry run
-src/scripts/deploy-root.sh --apply                  # cs0, cs1, wm
-src/scripts/deploy-root.sh --apply --hosts cs1      # one host; --reload, --force, --kernel …
+src/scripts/deploy-root.sh --apply                  # cs0, wm
+src/scripts/deploy-root.sh --apply --hosts cs0      # one host; --reload, --force, --kernel …
 ```
 
 Remote hosts go through `ssh <host>-root` (an `ed25519-sk` root login; see

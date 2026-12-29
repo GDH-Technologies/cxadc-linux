@@ -144,7 +144,7 @@ anywhere else — don't relocate object rules.
 
 ## Deployment
 
-`deploy.yml` pushes `master` to self-hosted runners `cs0`, `cs1`, `wm`. Each host
+`deploy.yml` pushes `master` to self-hosted runners `cs0` and `wm`. Each host
 has this repo checked out at `/home/rdodge/Repos/cxadc-linux`; the job refuses to
 run on a dirty tree or wrong branch, builds as the runner user, then calls
 `src/scripts/deploy_dkms_install.sh` as root (path is hardcoded there **and** in

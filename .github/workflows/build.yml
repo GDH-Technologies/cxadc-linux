@@ -45,7 +45,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        host: [cs0, cs1, wm]
+        host: [cs0, wm]
     runs-on:
       - self-hosted
       - Linux
@@ -107,7 +107,7 @@ jobs:
             echo "::notice::ruff not installed on $(hostname); skipping lint"
           fi
 
-      # cs0/cs1 have real cards and may be mid-capture. cxadc-status is
+      # cs0 has real cards and may be mid-capture. cxadc-status is
       # read-only by contract (sysfs/procfs/ALSA, never opens /dev/cxadcN),
       # so this is safe to run against live hardware.
       - name: Smoke-test cxadc-status
