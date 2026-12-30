@@ -9,7 +9,7 @@
 # builds, and this script does the root part with a person at the key:
 #
 #   remote hosts (cs0): `ssh <host>-root` -- root login with an ed25519-sk key, the touch
-#                            happens on wm's YubiKey (workflow-master/sudo-handshake/remote-root)
+#                            happens on wm's YubiKey (gdh-claude host/fedora/ssh-root/)
 #   wm itself:               plain `sudo` (the touch is the authentication)
 #
 # Per host: build as rdodge (pull --ff-only, make), install as root (one connection), verify as

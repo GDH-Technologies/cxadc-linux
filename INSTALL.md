@@ -200,8 +200,8 @@ src/scripts/deploy-root.sh --apply --hosts cs0      # one host; --reload, --forc
 ```
 
 Remote hosts go through `ssh <host>-root` (an `ed25519-sk` root login; see
-`workflow-master/sudo-handshake/remote-root/`), wm through plain `sudo`. Each host is built as
-the user, installed as root in one connection, verified, and stamped
+`host/fedora/ssh-root/` in `GDH-Technologies/gdh-claude`), wm through plain `sudo`. Each host is
+built as the user, installed as root in one connection, verified, and stamped
 (`~/.local/state/cxadc-deploy/deployed-sha`).
 
 > [!CAUTION]
